@@ -1,0 +1,49 @@
+{
+  "systemSetup": [],
+  "templateName": "custom",
+  "projectDependencies": [
+    {
+      "name": "Install Dependencies",
+      "command": "npm install"
+    }
+  ],
+  "codeChecks": [
+    {
+      "name": "Syntax Check Server",
+      "command": "npm run check"
+    }
+  ],
+  "buildSteps": [
+    {
+      "name": "Build Project",
+      "command": "npm run build"
+    }
+  ],
+  "runStep": [
+    {
+      "name": "Run Dev Server",
+      "command": "npm run dev -- --port 4000",
+      "port": 4000
+    }
+  ],
+  "deploySteps": [
+    {
+      "name": "Deploy Static Site",
+      "command": "npm run build"
+    }
+  ],
+  "cleanupFiles": [
+    ".ideavo/config",
+    ".ideavo/template",
+    "node_modules",
+    "package-lock.json",
+    ".env"
+  ],
+  "packageManager": "npm",
+  "envPaths": [
+    {
+      "name": "default",
+      "path": ".env"
+    }
+  ]
+}
